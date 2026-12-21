@@ -1,0 +1,719 @@
+@font-face {
+  font-family: pen;
+  src: url(script.ttf);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: white;
+  background: #031224 url(sky.png) center/cover;
+  height: 100dvh;
+  overflow: hidden;
+  font: 13px system-ui;
+}
+canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: block;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+  background: linear-gradient(0deg, #001025a8, transparent 25%);
+}
+header,
+footer,
+aside,
+article {
+  position: absolute;
+  text-shadow: 0 2px 14px #00132d;
+}
+header {
+  left: 3%;
+  top: 4%;
+  font:
+    16px Songti SC,
+    serif;
+  letter-spacing: 5px;
+}
+header span {
+  font: 11px Georgia;
+  letter-spacing: 3px;
+  color: #bee9eb;
+}
+article {
+  left: 23%;
+  top: 39%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  font: clamp(48px, 6.5vw, 134px) / 0.89 pen;
+  rotate: -5deg;
+  transition: opacity 0.5s;
+}
+small {
+  display: block;
+  font:
+    14px Songti SC,
+    serif;
+  letter-spacing: 5px;
+  margin-top: 26px;
+  rotate: 5deg;
+}
+footer {
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  text-align: center;
+}
+nav {
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  background: #00182b99;
+  backdrop-filter: blur(16px);
+  border: 1px solid #cdfaff44;
+  border-radius: 40px;
+}
+button {
+  cursor: pointer;
+  color: white;
+  background: none;
+  border: 0;
+  border-radius: 30px;
+  padding: 11px 19px;
+  font: 13px system-ui;
+  letter-spacing: 1px;
+}
+button:hover,
+button.active {
+  background: #adf6e8;
+  color: #033348;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: -4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  margin-right: 7px;
+}
+aside {
+  right: 3%;
+  top: 3%;
+}
+p {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+#ring {
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid #adfff0;
+  width: 26px;
+  height: 26px;
+  box-shadow: 0 0 12px #86ffec;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+@media (max-aspect-ratio: 1/1) {
+  article {
+    left: 50%;
+    top: 12%;
+    font-size: 10vw;
+    white-space: nowrap;
+  }
+  article br,
+  small,
+  header span {
+    display: none;
+  }
+  button {
+    padding: 10px;
+    font-size: 12px;
+  }
+  p {
+    letter-spacing: 0;
+  }
+  header {
+    font-size: 13px;
+  }
+}
+
+#watch {
+  position: absolute;
+  right: 2.6%;
+  bottom: 5%;
+  width: clamp(185px, 16vw, 300px);
+  border: 1px solid #bbffee55;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #041629e6;
+  box-shadow: 0 8px 40px #00132660;
+}
+#watch.mini figure,
+#watch.mini section {
+  display: none;
+}
+figure {
+  position: relative;
+  margin: 0;
+}
+#cam {
+  width: 100%;
+  display: block;
+  transform: scaleX(-1);
+}
+#points {
+  background: none;
+  pointer-events: none;
+}
+#watch label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 12px;
+  color: #affee8;
+}
+#collapse {
+  padding: 7px 4px;
+}
+section {
+  padding: 9px 12px;
+  font-size: 12px;
+  color: #c9dbed;
+}
+section div {
+  margin: 6px 0;
+  background: #ffffff25;
+  border-radius: 5px;
+}
+#meter {
+  display: block;
+  height: 3px;
+  background: #8bffdd;
+}
+@media (max-width: 800px) {
+  #watch {
+    right: 8px;
+    bottom: 17%;
+    width: 142px;
+  }
+  #watch label,
+  section {
+    font-size: 10px;
+    padding: 0 5px;
+  }
+  #hint {
+    white-space: normal;
+    max-width: 90vw;
+  }
+  #watch section {
+    padding: 5px;
+  }
+}
+
+header[hidden] {
+  display: none;
+}
+header {
+  display: flex;
+  gap: 6px;
+  letter-spacing: 0;
+  top: 3%;
+  padding: 3px;
+  background: #06122475;
+  border-radius: 30px;
+  border: 1px solid #ffffff30;
+  backdrop-filter: blur(14px);
+}
+header button {
+  padding: 9px 14px;
+  font-size: 13px;
+}
+header button:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--dot);
+  border-radius: 50%;
+  margin-right: 7px;
+  box-shadow: 0 0 10px var(--dot);
+}
+header button[aria-pressed="true"],
+button:hover,
+button.active {
+  background: var(--accent);
+  color: #111628;
+}
+header button[aria-pressed="true"]:before {
+  background: #16223e;
+}
+@media (max-width: 680px) {
+  header {
+    top: 12px;
+    left: 10px;
+    gap: 0;
+  }
+  header button {
+    padding: 8px 6px;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  header button:before {
+    margin-right: 4px;
+    width: 6px;
+    height: 6px;
+  }
+  aside {
+    top: 13px;
+    right: 6px;
+  }
+  aside button {
+    padding: 8px 5px;
+    font-size: 11px;
+  }
+  aside svg {
+    margin: 0;
+  }
+}
+.opening footer {
+  opacity: 0;
+  pointer-events: none;
+}
+footer {
+  transition: opacity 0.35s;
+}
+@media (max-width: 490px) {
+  #full {
+    display: none;
+  }
+  #hideUI {
+    font-size: 0;
+  }
+  #hideUI:after {
+    content: "纯享";
+    font-size: 11px;
+  }
+  header button {
+    letter-spacing: 0;
+    padding: 7px 4px;
+  }
+}
+article {
+  width: 39vw;
+  overflow-wrap: anywhere;
+}
+article small {
+  white-space: pre-line;
+  font:
+    clamp(13px, 1.15vw, 20px) / 1.65 "Songti SC",
+    serif;
+  letter-spacing: 0.13em;
+}
+#music {
+  letter-spacing: 0;
+}
+@media (max-aspect-ratio: 1/1) {
+  article {
+    width: 88vw;
+    top: 15%;
+    rotate: 0deg;
+    white-space: normal;
+    font-size: min(9vw, 6vh);
+  }
+  article small {
+    display: block;
+    rotate: 0deg;
+    margin: 9px auto 0;
+    line-height: 1.4;
+    font-size: clamp(11px, 3.3vw, 15px);
+    letter-spacing: 0.04em;
+  }
+}
+@media (max-width: 910px) {
+  aside button {
+    padding: 7px 5px;
+    font-size: 12px;
+  }
+  header button {
+    font-size: 11px;
+    padding: 8px;
+  }
+}
+@media (max-width: 720px) {
+  aside {
+    right: 10px;
+    top: 9px;
+  }
+  #full,
+  #hideUI {
+    display: none;
+  }
+  header button {
+    padding: 7px 5px;
+  }
+  header {
+    left: 8px;
+    top: 9px;
+  }
+  #music {
+    font-size: 0;
+  }
+  #music:before {
+    content: "♫";
+    font-size: 15px;
+  }
+  #replay {
+    font-size: 11px;
+  }
+}
+@media (max-width: 480px) {
+  header button:before {
+    display: none;
+  }
+  header button {
+    padding: 7px 4px;
+    font-size: 10px;
+  }
+  aside button {
+    padding: 7px 4px;
+  }
+}
+@media (max-width: 370px) {
+  header {
+    left: 2px;
+  }
+  aside {
+    right: 2px;
+  }
+  header button {
+    font-size: 9px;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  article {
+    top: 15%;
+    max-height: 20vh;
+  }
+  article small {
+    line-height: 1.28;
+    font-size: min(3.3vw, 1.65vh);
+    margin-top: 5px;
+  }
+}
+/* V9 */
+article {
+  left: 22%;
+  width: 38vw;
+  line-height: 1.06;
+  rotate: 0deg;
+  max-height: none;
+  font-size: min(6.1vw, 12.8vh);
+  color: #fffdf7;
+  text-shadow:
+    0 2px 7px #021022,
+    0 0 27px #123754;
+}
+article small {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  font-weight: 500;
+  text-wrap: balance;
+  line-break: strict;
+}
+article small {
+  display: block;
+  rotate: 0deg;
+  margin: 19px auto 0;
+  font-size: clamp(15px, 1.32vw, 23px);
+  letter-spacing: 0.08em;
+  line-height: 1.72;
+}
+.stack article {
+  left: 50%;
+  width: 89vw;
+  font-size: min(9vw, 7vh);
+  max-height: none;
+}
+.stack article br {
+  display: none;
+}
+.stack article small {
+  margin-top: 9px;
+  font-size: clamp(14px, 3.65vw, 18px);
+  line-height: 1.55;
+  letter-spacing: 0.045em;
+}
+.zoomPhoto article {
+  visibility: hidden;
+}
+aside {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+aside[hidden] {
+  display: none;
+}
+#music {
+  font-size: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: #07132970;
+  border: 1px solid #ffffff47;
+}
+#music[hidden] {
+  display: none;
+}
+#music:before {
+  content: "♫";
+  font: 18px Georgia;
+  color: white;
+}
+#music.active {
+  background: var(--accent);
+}
+#music.active:before {
+  color: #0b223c;
+}
+#hint {
+  line-height: 1.5;
+  margin: 0 0 9px;
+  letter-spacing: 0.04em;
+  text-shadow:
+    0 1px 4px #00132f,
+    0 0 11px #00132f;
+}
+footer {
+  bottom: max(14px, env(safe-area-inset-bottom));
+}
+@media (max-height: 510px) {
+  footer {
+    bottom: 6px;
+  }
+  #hint {
+    display: none;
+  }
+  aside,
+  header {
+    top: 6px;
+  }
+  nav {
+    padding: 2px;
+  }
+  nav button {
+    padding: 6px 10px;
+  }
+}
+@media (max-width: 600px) {
+  #music {
+    width: 28px;
+    height: 28px;
+  }
+  aside {
+    gap: 2px;
+  }
+  #watch {
+    width: 110px;
+    right: 6px;
+    bottom: 15%;
+  }
+  #watch section {
+    display: none;
+  }
+  #watch label {
+    line-height: 1.25;
+  }
+  header button {
+    padding: 7px 4px;
+  }
+}
+@media (max-width: 360px) {
+  header button {
+    font-size: 9px;
+    padding: 6px 3px;
+  }
+  aside {
+    gap: 0;
+  }
+  #replay {
+    font-size: 10px;
+  }
+}
+article small {
+  overflow-wrap: anywhere;
+}
+#music.waiting {
+  width: auto;
+  padding: 0 12px;
+  font: 12px system-ui;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  background: #0b1939db;
+}
+#music.waiting:before {
+  font-size: 14px;
+}
+@media (max-width: 900px) {
+  #music.waiting {
+    font-size: 0;
+    width: 30px;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+    background: #394865;
+  }
+}
+article {
+  cursor: text;
+  pointer-events: auto;
+}
+article:hover {
+  text-shadow: 0 0 18px var(--accent);
+}
+.opening article,
+.immersive article,
+.scattered article {
+  pointer-events: none;
+}
+article strong {
+  display: block;
+  white-space: normal;
+  letter-spacing: 0.04em;
+  font:
+    normal min(3.4vw, 6vh) / 1.35 "Songti SC",
+    serif;
+  text-wrap: balance;
+}
+.stack article strong {
+  font-size: clamp(20px, 6vw, 36px);
+}
+dialog {
+  width: min(396px, 92vw);
+  max-height: 92dvh;
+  background: #071326f5;
+  border: 1px solid #ffffff38;
+  color: #f4fbff;
+  border-radius: 22px;
+  padding: 22px 24px;
+  box-shadow: 0 15px 65px #0008;
+}
+dialog::backdrop {
+  background: #02091566;
+  backdrop-filter: blur(5px);
+}
+dialog h2 {
+  font:
+    22px "Songti SC",
+    serif;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+dialog button {
+  color: var(--accent);
+  padding: 8px 10px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+dialog label {
+  display: block;
+  margin: 14px 0;
+  color: #dbe3f2;
+}
+dialog input:not([hidden]),
+dialog textarea {
+  display: block;
+  font: 16px/1.5 system-ui;
+  width: 100%;
+  margin-top: 6px;
+  color: white;
+  background: #ffffff0c;
+  border: 1px solid #fff3;
+  padding: 9px 12px;
+  border-radius: 10px;
+  resize: none;
+  outline-color: var(--accent);
+}
+dialog p {
+  color: #adbed0;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+#gallery {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+}
+#gallery button {
+  flex: none;
+  position: relative;
+  padding: 0;
+  margin: 4px 0;
+}
+#gallery img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+#gallery span {
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: #060b1dcc;
+  color: white;
+  border-radius: 15px;
+  width: 18px;
+}
+#songName {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#done {
+  background: var(--accent);
+  padding: 10px 36px;
+  color: #011423;
+}
+@media (max-width: 560px) {
+  nav button {
+    font-size: 12px;
+    padding: 10px 8px;
+    letter-spacing: 0;
+  }
+  nav svg {
+    display: none;
+  }
+  #hint {
+    font-size: 11px;
+  }
+  header button {
+    padding: 7px 4px;
+  }
+}
+@media (max-width: 365px) {
+  nav button {
+    padding: 9px 5px;
+    font-size: 11px;
+  }
+  dialog {
+    padding: 16px;
+  }
+}

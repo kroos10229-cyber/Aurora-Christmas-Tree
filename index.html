@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>极光之夜 · Aurora</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <header>
+      <button style="--dot: #90f9e4">极光之夜</button
+      ><button style="--dot: #ffafd3">粉色初恋</button
+      ><button style="--dot: #afa6ff">星河之约</button>
+    </header>
+    <article id="titleText">
+      Merry <br />Christmas<small>愿你所遇，皆是温柔</small>
+    </article>
+    <aside>
+      <button id="music" title="播放或暂停《平安夜》">♫ 平安夜</button
+      ><button id="replay">↻ 重播</button><button id="hideUI">纯享模式</button
+      ><button id="full" aria-label="全屏">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15" />
+        </svg>
+      </button>
+    </aside>
+    <footer>
+      <p id="hint">点击文字修改 · 拖动旋转 · 点树散开</p>
+      <nav>
+        <button id="editText">改文字</button>
+        <button id="upload">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="9" cy="9" r="2" />
+            <path d="M4 18L10 13L13 16L18 10L21 14" /></svg
+          >添加照片
+        </button>
+        <button id="spread">✧　散开</button>
+        <button id="hand">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M7 13V5a1.5 1.5 0 013 0v6-8a1.5 1.5 0 013 0v8-6a1.5 1.5 0 013 0v7-4a1.5 1.5 0 013 0v8a7 7 0 01-13 3l-4-6q0-3 3-2l2 2"
+            /></svg
+          >开启手势
+        </button>
+      </nav>
+    </footer>
+    <input hidden type="file" multiple accept="image/*" id="files" />
+    <div id="watch" hidden>
+      <label
+        ><span id="statusText">等待手掌进入画面</span
+        ><button id="collapse" aria-label="收起或展开摄像头">−</button></label
+      >
+      <figure>
+        <video muted playsinline id="cam"></video
+        ><canvas id="points" width="640" height="480"></canvas>
+      </figure>
+      <section>
+        拇指与食指捏合度
+        <div><i id="meter"></i></div>
+        镜像预览 · 仅本机处理
+      </section>
+    </div>
+    <div hidden id="ring"></div>
+    <dialog id="personal" aria-labelledby="personalTitle">
+      <form method="dialog">
+        <div class="row">
+          <h2 id="personalTitle">我的圣诞树</h2>
+          <button type="button" id="defaults">恢复默认文字</button>
+        </div>
+        <label
+          >标题<input
+            maxlength="22"
+            id="greeting"
+            placeholder="Merry Christmas"
+            autocomplete="off"
+        /></label>
+        <label
+          >祝福语<textarea rows="3" maxlength="64" id="blessing"></textarea>
+        </label>
+        <div class="row">
+          <span id="photoCount">照片</span
+          ><button type="button" id="more">＋ 添加照片</button>
+        </div>
+        <div id="gallery"></div>
+        <div class="row">
+          <span id="songName">背景音乐</span
+          ><button type="button" id="changeSong">更换音乐</button>
+        </div>
+        <input type="file" id="track" hidden accept="audio/*" />
+        <p>文字、照片和音乐只在本页使用，刷新后重置。</p>
+        <div class="row">
+          <button id="previewTree" type="button">从头播放</button
+          ><button id="done">完成</button>
+        </div>
+      </form>
+    </dialog>
+    <audio id="song" loop preload="auto" src="silent-night.mp3"></audio>
+    <script src="scene.js"></script>
+    <script src="personal.js"></script>
+    <script src="effects.js"></script>
+  </body>
+</html>
