@@ -352,20 +352,33 @@ function draw(t) {
     );
   }
   ctx.globalAlpha = ramp(elapsed, 5.45, 6.22);
+  // Balance the rings so the last row never holds a lone leftover photo.
+  const count = photos.length;
+  const height = baseSafe - topSafe;
+  const rows = Math.min(count, Math.max(Math.ceil(count / 6),
+    Math.round(Math.sqrt(count * height / gridWidth))));
+  const band = height / Math.max(1, rows);
   for (let [i, p] of photos.entries()) {
-    let a = i * 2.4 + angle,
-      f = (i + 0.6) / photos.length,
-      cols = Math.min(
-        photos.length,
-        Math.ceil(
-          Math.sqrt(
-            (photos.length * gridWidth) / Math.max(100, baseSafe - topSafe),
-          ),
-        ),
-      ),
-      rows = Math.ceil(photos.length / cols),
-      cw = gridWidth / cols,
-      ch = (baseSafe - topSafe) / rows;
+    const a = i * 2.4 + angle;
+    const lane = Math.floor(i * rows / count);
+    const first = Math.ceil(lane * count / rows);
+    const slots = Math.ceil((lane + 1) * count / rows) - first;
+    const phase = orbit + (i - first) * tau / slots + lane * 0.75
+      + (slots === 2 ? PI / 3 : 0);
+    const depth = cos(phase);
+    const size = Math.min(278, gridWidth * 0.55, band * (slots === 1 ? 0.68 : 0.56));
+    const rx = (gridWidth - size - 16) * (slots === 1 ? 0.42 : 0.49);
+    const ry = band * (slots === 1 ? 0.1 : 0.195);
+    const cx = gridLeft + gridWidth / 2 + rx * sin(phase);
+    const cy = topSafe + band * (lane + 0.5) + ry * depth;
+    // Limit projected size where two neighbors pass each other.
+    let span = size * (0.81 + 0.19 * depth);
+    for (let j = 1; j < slots; j++) {
+      const other = phase + j * tau / slots;
+      const gap = Math.max(abs(rx * (sin(phase) - sin(other))),
+        abs(ry * (depth - cos(other))));
+      span = Math.min(span, Math.max(12, gap - 12));
+    }
     let tiers =
       photos.length > 8 ? Math.ceil(photos.length / 2) : photos.length;
     let row = photos.length > 8 ? Math.floor(i / 2) : i;
@@ -375,25 +388,18 @@ function draw(t) {
     let offset = pair
       ? ((i % 2 ? 0.55 : -0.55) + 0.36 * cos(angle + row * 2.4)) * radius
       : cos(a) * radius * 0.92;
-    p.x =
-      (X + offset) * (1 - mix) +
-      (gridLeft +
-        gridWidth / 2 +
-        ((i % cols) -
-          (Math.min(cols, photos.length - Math.floor(i / cols) * cols) - 1) /
-            2) *
-          cw) *
-        mix;
-    p.y =
-      (Y + (98 + level * 594) * S) * (1 - mix) +
-      ((baseSafe + topSafe) / 2 +
-        (Math.floor(i / cols) - (rows - 1) / 2) * ch) *
-        mix;
-    p.s =
-      Math.max(9, Math.min(54 * S, (594 * S) / tiers - 15, 1.1 * radius - 15)) *
-        (1 - mix) +
-      Math.max(12, Math.min(cw - 16, ch - 19, 245)) * mix;
+    p.x = (X + offset) * (1 - mix) + cx * mix;
+    p.y = (Y + (98 + level * 594) * S) * (1 - mix) + cy * mix;
+    p.s = Math.max(9, Math.min(54 * S, (594 * S) / tiers - 15, 1.1 * radius - 15))
+      * (1 - mix) + span * mix;
+    p.depth = depth;
+  }
+  const ordered = mix > 0.01 ? photos.slice().sort((a,b) => a.depth - b.depth) : photos;
+  for (const p of ordered) {
+    ctx.save();
+    if (p !== hover) ctx.globalAlpha *= 1 - mix * (1 - p.depth) * 0.14;
     card(p, p.x, p.y, p.s);
+    ctx.restore();
   }
   if (tracking && !focus && hover && photos.includes(hover)) {
     let p = hover,
@@ -468,11 +474,15 @@ spread.onclick = () => set(!openTree);
 upload.onclick = () => files.click();
 scene.onpointerdown = (e) => {
   scene.setPointerCapture(e.pointerId);
-  drag = [e.clientX, e.clientY, angle];
+  drag = [e.clientX, e.clientY, angle, orbit];
 };
 scene.onpointermove = (e) => {
-  if (drag) angle = drag[2] + ((e.clientX - drag[0]) * 5) / W;
-  else if (!tracking) hover = pick(e.clientX, e.clientY);
+  if (drag) {
+    const turn = ((e.clientX - drag[0]) * 5) / W;
+    angle = drag[2] + turn;
+    orbit = drag[3] + turn;
+    hover = null;
+  } else if (!tracking) hover = pick(e.clientX, e.clientY);
 };
 scene.onpointerup = (e) => {
   if (drag && hypot(e.clientX - drag[0], e.clientY - drag[1]) < 7) {
