@@ -456,9 +456,9 @@ function showMusic(state) {
     : state === "error"
       ? "重试音乐"
       : waiting
-        ? "点击播放音乐"
+        ? "有声重播"
         : "播放音乐";
-  music.title = name;
+  music.title = name + " · " + songName.textContent;
   music.setAttribute("aria-label", name);
   music.textContent = name;
 }
@@ -482,7 +482,14 @@ function pauseSong() {
   song.pause();
   showMusic("paused");
 }
-music.onclick = () => (song.paused ? playSong() : pauseSong());
+music.onclick = () => {
+  if (!song.paused) return pauseSong();
+  if (wantsMusic && !song.error) {
+    song.currentTime = 0;
+    if (!reduced) beginIntro();
+  }
+  playSong();
+};
 song.onplaying = () => showMusic("playing");
 song.onpause = () => showMusic(wantsMusic ? "blocked" : "paused");
 function startSound() {
