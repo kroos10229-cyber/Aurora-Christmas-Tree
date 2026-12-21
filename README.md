@@ -11,7 +11,7 @@
 - 拖动旋转，点树散开或聚合。点照片放大，再点一次还原。支持最多 16 张照片，编辑面板里可以移除照片。
 - 电脑上按 R 重播，空格切换散开与聚合。纯享模式隐藏界面，按 Esc 恢复。
 - 开启手势后，张手散开，握拳聚合，比 V 左右移动旋转。伸出食指指向照片，等绿框亮起，再用拇指和食指捏合放大，松手还原。
-- 音乐没响时点右上角音符。首次开启摄像头要加载手势识别模型，请稍等。无需摄像头也可以玩。
+- 打开页面时会尝试播放《Last Christmas》。如果浏览器限制自动播放，点击右上角的「点击播放音乐」即可。首次开启摄像头要加载手势识别模型，请稍等。无需摄像头也可以玩。
 
 ## 隐私和分享
 
@@ -32,7 +32,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 - `scene.js` 绘制树形、照片和摄像头关键点，处理点击、拖动与手势。
 - `effects.js` 管理主题、礼盒开场、星轨、背景音乐和照片读取。
 - `personal.js` 处理标题、祝福语、照片管理和本机换曲。
-- `sky.png` 为生成的极光雪山背景。默认音乐为自行编配的《平安夜》器乐版。
+- `sky.png` 为生成的极光雪山背景。默认音乐为《Last Christmas》的循环片段（约 18 秒）。
 - Great Vibes 来自 [Google Fonts](https://github.com/google/fonts/tree/main/ofl/greatvibes)，附 [OFL](GreatVibes-OFL.txt)。
 - 手势识别使用 Google [MediaPipe Tasks Vision](https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.22-rc.20250304) 的 JavaScript 和 WebAssembly 运行文件及 [Hand Landmarker 模型](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task)，附 [MediaPipe 许可](MediaPipe-LICENSE.txt)。
 
